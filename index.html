@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#3B82F6">
+    <title>Voice Calendar - 语音日历</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- 背景装饰 -->
+        <div class="bg-decoration"></div>
+        
+        <!-- 顶部 -->
+        <header class="header">
+            <h1 class="logo">Voice Calendar</h1>
+            <div class="current-date" id="currentDate"></div>
+        </header>
+
+        <!-- 日历视图 -->
+        <section class="calendar-section">
+            <div class="calendar-card">
+                <div class="calendar-nav">
+                    <button class="nav-btn" id="prevMonth">
+                        <svg viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                        </svg>
+                    </button>
+                    <h3 class="calendar-title" id="calendarTitle"></h3>
+                    <button class="nav-btn" id="nextMonth">
+                        <svg viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor" d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="calendar-weekdays">
+                    <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+                </div>
+                
+                <div class="calendar-days" id="calendarDays"></div>
+            </div>
+        </section>
+
+        <!-- 日程列表 -->
+        <section class="events-section">
+            <div class="section-header">
+                <h2 id="selectedDateTitle">今日日程</h2>
+                <span class="event-count-badge" id="eventCount"></span>
+            </div>
+            
+            <div class="events-list" id="eventsList">
+                <div class="empty-state">
+                    <div class="empty-icon">📅</div>
+                    <p class="empty-text">暂无日程</p>
+                    <p class="empty-hint">说一句话开始创建你的日程</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 语音识别结果 -->
+        <div class="recognition-panel" id="recognitionPanel">
+            <div class="recognition-content" id="recognitionContent">
+                <div class="recognition-placeholder">
+                    <span class="icon">💡</span>
+                    <span class="text">说出你的日程，如"明天下午3点开会"</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部语音区域 -->
+        <section class="voice-section">
+            <!-- 文本输入（备用） -->
+            <div class="text-input-wrapper">
+                <input type="text" id="textInput" placeholder="或输入文字，如"明天下午3点面试"">
+                <button class="send-btn" id="sendBtn">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- 大麦克风按钮 -->
+            <div class="voice-container">
+                <div class="ripple-wrapper" id="rippleWrapper">
+                    <div class="ripple ripple-1"></div>
+                    <div class="ripple ripple-2"></div>
+                    <div class="ripple ripple-3"></div>
+                </div>
+                
+                <button class="voice-btn" id="voiceBtn">
+                    <svg viewBox="0 0 24 24" class="mic-icon">
+                        <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                        <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+                    </svg>
+                </button>
+                
+                <div class="voice-status" id="voiceStatus">点击开始语音输入</div>
+            </div>
+        </section>
+
+        <!-- Toast 提示 -->
+        <div class="toast-container" id="toastContainer"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
